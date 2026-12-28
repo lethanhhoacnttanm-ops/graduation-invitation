@@ -8,7 +8,7 @@ import {
   ArrowLeftOutlined,
 } from '@ant-design/icons';
 import hubLogo from '../assets/hub-logo.png';
-import graduatePhoto from '../assets/graduate.jpg';
+import graduatePhoto from '../assets/graduate.JPG';
 
 const EVENT_INFO = {
   graduateName: 'Nguyễn Ngọc Bảo Trân', 
