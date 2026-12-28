@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Quicksand", sans-serif;
+  --color-navy-royal: #0f2957;
+  --color-gold-soft: #d4af37;
+  --color-cream: #fdfbf7;
+  --color-blush: #fce7f3;
+}
+
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-navy-royal);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card {
+  animation: cardFadeIn 0.7s ease-out forwards;
+}
+
+/* Hiệu ứng lấp lánh Bling Bling */
+@keyframes blingTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(25deg);
+  }
+}
+
+.bling-sparkle {
+  animation: blingTwinkle 2.2s ease-in-out infinite;
+}
+
+/* Nền vườn hoa hướng dương quanh viền thiệp (dùng SVG tích hợp sẵn sắc nét) */
+/* .sunflower-border {
+  background-color: #fef3c7;
+  background-image:
+    radial-gradient(circle at 10% 10%, #78350f 0 7px, #facc15 8px 18px, transparent 19px),
+    radial-gradient(circle at 90% 12%, #78350f 0 8px, #fbbf24 9px 20px, transparent 21px),
+    radial-gradient(circle at 12% 88%, #78350f 0 8px, #fbbf24 9px 20px, transparent 21px),
+    radial-gradient(circle at 88% 90%, #78350f 0 7px, #facc15 8px 18px, transparent 19px),
+    radial-gradient(circle at 50% 4%, #78350f 0 5px, #fde047 6px 14px, transparent 15px),
+    radial-gradient(circle at 50% 96%, #78350f 0 5px, #fde047 6px 14px, transparent 15px),
+    radial-gradient(circle at 4% 50%, #15803d 0 12px, #22c55e 13px 20px, transparent 21px),
+    radial-gradient(circle at 96% 50%, #15803d 0 12px, #22c55e 13px 20px, transparent 21px),
+    linear-gradient(135deg, #fef9c3 0%, #fde68a 50%, #dcfce7 100%);
+} */
