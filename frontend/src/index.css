@@ -7,13 +7,21 @@
   --color-gold-soft: #d4af37;
   --color-cream: #fdfbf7;
   --color-blush: #fce7f3;
+  --color-rose-ink: #5f2c3e;      /* Nâu mận dịu cho chữ chính */
+  --color-rose-muted: #8b5a6b;    /* Chữ phụ nhẹ nhàng */
+  --color-pink-accent: #e06c8f;   /* Hồng nhấn nút / điểm nổi bật */
+  --color-pink-soft: #fce8ee;     /* Hồng phấn nền sáng */
+  --color-pink-deep: #f4c6d7;     /* Hồng phấn tạo chiều sâu */
+  --color-gold-soft: #d9b86c;     /* Vàng nhạt tinh tế */
+  --color-cream: #fffafb;
 }
 
 body {
   font-family: var(--font-sans);
   margin: 0;
   padding: 0;
-  background-color: var(--color-navy-royal);
+  color: var(--color-rose-ink);
+  background-color: #fbe6ee;
 }
 
 @keyframes cardFadeIn {
@@ -34,17 +42,44 @@ body {
 /* Hiệu ứng lấp lánh Bling Bling */
 @keyframes blingTwinkle {
   0%, 100% {
-    opacity: 0.25;
-    transform: scale(0.7) rotate(0deg);
+    opacity: 0.3;
+    transform: scale(0.75);
   }
   50% {
     opacity: 1;
-    transform: scale(1.25) rotate(25deg);
+    transform: scale(1.2);
   }
 }
 
 .bling-sparkle {
-  animation: blingTwinkle 2.2s ease-in-out infinite;
+  animation: blingTwinkle 2.4s ease-in-out infinite;
+}
+
+.pink-depth-bg {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.85) 0%, transparent 42%),
+    radial-gradient(circle at 85% 20%, rgba(244, 198, 215, 0.65) 0%, transparent 48%),
+    radial-gradient(circle at 50% 92%, rgba(235, 174, 199, 0.55) 0%, transparent 52%),
+    linear-gradient(155deg, #fff5f8 0%, #fce8ee 48%, #f7d6e2 100%);
+}
+
+@keyframes dropDownIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-110px) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(10px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-drop-in {
+  animation: dropDownIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Nền vườn hoa hướng dương quanh viền thiệp (dùng SVG tích hợp sẵn sắc nét) */
