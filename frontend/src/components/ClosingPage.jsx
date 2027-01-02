@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeftOutlined, HeartFilled, TeamOutlined } from '@ant-design/icons';
+import {
+  ArrowLeftOutlined,
+  CheckOutlined,
+  CopyOutlined,
+  HeartFilled,
+  PhoneOutlined,
+} from '@ant-design/icons';
 
-export default function ClosingPage({
-  guests,
-  currentGuestName,
-  isActive = false,
-  onPrev,
-}) {
-  // 'hidden' -> 'hero' (đúng tâm màn hình) -> 'docked' (trượt lên làm tiêu đề) -> 'ready' (hiện danh sách)
+const CONTACTS = [
+  { label: 'Trân', phone: '0707008912' },
+  { label: 'Nhung', phone: '0363926842' },
+];
+
+export default function ClosingPage({ isActive = false, onPrev }) {
   const [phase, setPhase] = useState('hidden');
+  const [copiedPhone, setCopiedPhone] = useState('');
 
   useEffect(() => {
     if (!isActive) {
@@ -21,10 +27,7 @@ export default function ClosingPage({
       rafId = requestAnimationFrame(() => setPhase('hero'));
     }, 200);
 
-    // Giữ câu chốt ở giữa màn hình ~1.7s rồi trượt êm lên trên
     const t2 = setTimeout(() => setPhase('docked'), 1900);
-
-    // Khi tiêu đề gần hạ cánh thì cho danh sách hiện mờ -> rõ dần
     const t3 = setTimeout(() => setPhase('ready'), 2550);
 
     return () => {
@@ -35,12 +38,22 @@ export default function ClosingPage({
     };
   }, [isActive]);
 
+  const handleCopy = async (phone) => {
+    try {
+      await navigator.clipboard.writeText(phone);
+      setCopiedPhone(phone);
+      setTimeout(() => setCopiedPhone(''), 1800);
+    } catch {
+      setCopiedPhone('');
+    }
+  };
+
   const isDocked = phase === 'docked' || phase === 'ready';
-  const showList = phase === 'ready';
+  const showCard = phase === 'ready';
 
   return (
     <section className="relative flex h-screen w-full max-w-xl flex-col items-center justify-center overflow-hidden px-4 text-center">
-      {/* Tiêu đề dùng position: absolute để lúc đầu nằm chính giữa tuyệt đối màn hình */}
+      {/* Tiêu đề: hiện giữa màn hình rồi trượt mượt lên thu nhỏ */}
       <div
         className="pointer-events-none absolute top-1/2 left-1/2 z-20 flex w-full max-w-xl flex-col items-center px-4 will-change-transform"
         style={{
@@ -48,7 +61,7 @@ export default function ClosingPage({
             phase === 'hidden'
               ? 'translate(-50%, -44%) scale(0.92)'
               : isDocked
-                ? 'translate(-50%, calc(-50% - 28vh)) scale(0.68)'
+                ? 'translate(-50%, calc(-50% - 27vh)) scale(0.68)'
                 : 'translate(-50%, -50%) scale(1)',
           opacity: phase === 'hidden' ? 0 : 1,
           transition:
@@ -82,68 +95,60 @@ export default function ClosingPage({
         </div>
       </div>
 
-      {/* Khối "Danh sách tình yêu của Trân" nằm phía dưới tiêu đề */}
+      {/* Khối lời nhắn & số liên hệ thay thế danh sách */}
       <div
-        className={`mt-32 w-full max-w-md will-change-transform sm:mt-36 ${
-          showList ? 'pointer-events-auto' : 'pointer-events-none'
+        className={`mt-28 w-full max-w-md will-change-transform sm:mt-32 ${
+          showCard ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
         style={{
-          transform: showList ? 'translateY(0)' : 'translateY(28px)',
-          opacity: showList ? 1 : 0,
+          transform: showCard ? 'translateY(0)' : 'translateY(28px)',
+          opacity: showCard ? 1 : 0,
           transition:
             'transform 950ms cubic-bezier(0.16, 1, 0.3, 1), opacity 950ms ease-out',
         }}
       >
-        <div className="rounded-3xl border border-white/80 bg-cream/85 p-5 shadow-lg shadow-pink-200/40 backdrop-blur-md">
-          <div className="mb-3 flex items-center justify-between border-b border-pink-100 pb-2.5">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-rose-ink">
-              <HeartFilled className="text-xs text-pink-accent" />
-              <span>Danh sách tình yêu của Trân</span>
-            </h3>
-            <span className="inline-flex items-center gap-1 rounded-full bg-pink-soft px-2.5 py-0.5 text-[11px] font-semibold text-rose-muted">
-              <TeamOutlined />
-              {guests.length}
-            </span>
-          </div>
+        <div className="rounded-3xl border border-white/85 bg-cream/90 p-6 shadow-lg shadow-pink-200/45 backdrop-blur-md">
+          <p className="font-sans text-sm leading-relaxed font-medium text-rose-ink sm:text-[15px]">
+            Trái đất tuy tròn nhưng tìm Bảo Trân ở HUB sẽ khó khăn. Khi đến bạn
+            liên hệ Bảo Trân qua số nì nha:
+          </p>
 
-          <ul className="max-h-52 space-y-1.5 overflow-y-auto pr-1 text-left">
-            {guests.length === 0 ? (
-              <li className="py-5 text-center text-xs italic text-rose-muted/70">
-                Chưa có ai xác nhận...
-              </li>
-            ) : (
-              guests.map((guest, index) => {
-                const isCurrent =
-                  guest.fullName?.trim().toLowerCase() ===
-                  currentGuestName?.trim().toLowerCase();
-
-                return (
-                  <li
-                    key={guest._id || index}
-                    className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm transition ${
-                      isCurrent
-                        ? 'bg-pink-soft font-semibold text-rose-ink'
-                        : 'bg-white/70 text-rose-muted'
-                    }`}
+          <div className="mt-4 space-y-2.5">
+            {CONTACTS.map((item) => {
+              const isCopied = copiedPhone === item.phone;
+              return (
+                <div
+                  key={item.phone}
+                  className="flex items-center justify-between gap-2 rounded-2xl border border-pink-100 bg-white/85 px-4 py-3 text-left shadow-2xs"
+                >
+                  <a
+                    href={`tel:${item.phone}`}
+                    className="flex items-center gap-2.5 text-sm font-semibold text-rose-ink transition hover:text-pink-accent sm:text-base"
                   >
-                    <span className="flex items-center gap-2 truncate">
-                      <HeartFilled
-                        className={`shrink-0 text-[10px] ${
-                          isCurrent ? 'text-pink-accent' : 'text-pink-200'
-                        }`}
-                      />
-                      <span className="truncate">{guest.fullName}</span>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pink-soft text-pink-accent">
+                      <PhoneOutlined className="text-xs" />
                     </span>
-                    {isCurrent && (
-                      <span className="ml-2 shrink-0 rounded-full bg-pink-accent px-2 py-0.5 text-[10px] font-semibold text-white">
-                        Bạn
-                      </span>
-                    )}
-                  </li>
-                );
-              })
-            )}
-          </ul>
+                    <span className="tabular-nums tracking-wide">
+                      {item.phone}
+                    </span>
+                    <span className="text-xs font-medium text-rose-muted">
+                      - {item.label}
+                    </span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(item.phone)}
+                    title={`Copy số ${item.label}`}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-pink-soft/80 px-2.5 py-1 text-[11px] font-semibold text-rose-ink transition hover:bg-pink-accent hover:text-white"
+                  >
+                    {isCopied ? <CheckOutlined /> : <CopyOutlined />}
+                    <span>{isCopied ? 'Đã copy' : 'Copy'}</span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <button

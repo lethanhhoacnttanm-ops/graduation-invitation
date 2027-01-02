@@ -8,7 +8,7 @@ import {
   EnvironmentOutlined,
   ExpandOutlined,
 } from '@ant-design/icons';
-import campusMap from '../assets/campus-map.JPG';
+import campusMap from '../assets/campus-map.png';
 
 export default function MapPage({ onPrev, onNext }) {
   const [isZoomed, setIsZoomed] = useState(false);
@@ -22,7 +22,7 @@ export default function MapPage({ onPrev, onNext }) {
           onClick={closeZoom}
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-3 backdrop-blur-xs sm:p-6"
+          className="fixed inset-0 z-9999 flex items-center justify-center bg-black/85 p-3 backdrop-blur-xs sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}

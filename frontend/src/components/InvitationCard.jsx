@@ -6,18 +6,18 @@ import {
   CalendarOutlined,
   ClockCircleOutlined,
   EnvironmentOutlined,
-  PhoneOutlined,
 } from '@ant-design/icons';
 import hubLogo from '../assets/hub-logo.png';
 import graduatePhoto from '../assets/graduate.JPG';
+import graduateLeft from '../assets/graduate-left.JPG'; 
+import graduateRight from '../assets/graduate-right.JPG';
 
 const EVENT_INFO = {
   graduateName: 'Nguyễn Ngọc Bảo Trân', 
   schoolName: 'Trường Đại học Ngân hàng TP.HCM',
   date: 'Thứ bảy, 16/01/2027',
-  time: '07:30 - 11:30',
-  location: 'Hội trường A, Cơ sở chính',
-  contact: '+84 903 414 848',
+  time: '9h30-10h30',
+  location: '56 Đ. Hoàng Diệu 2, Thủ Đức, Hồ Chí Minh',
   note: 'Sự hiện diện của bạn là niềm vui lớn nhất trong ngày đặc biệt này của mình!',
 };
 
@@ -38,7 +38,6 @@ function SparkleStar({ className = '', style = {} }) {
 function launchFireworks() {
   const colors = ['#f472b6', '#fbcfe8', '#fde047', '#ffffff', '#e06c8f'];
 
-  // Chùm pháo hoa chính giữa thiệp
   confetti({
     particleCount: 85,
     spread: 95,
@@ -46,7 +45,6 @@ function launchFireworks() {
     colors,
   });
 
-  // 2 đợt pháo hoa hai bên + nổ trên cao kiểu lễ hội
   const timers = [
     setTimeout(() => {
       confetti({ particleCount: 45, angle: 60, spread: 65, origin: { x: 0.08, y: 0.72 }, colors });
@@ -67,7 +65,6 @@ export default function InvitationCard({ guestName, isActive = false, onBack, on
     let cleanupTimers;
 
     if (isActive && !wasActiveRef.current) {
-      // Đợi ~350ms để nhịp sliding tới Trang 3 rõ nét rồi mới nổ pháo hoa
       const startTimer = setTimeout(() => {
         cleanupTimers = launchFireworks();
       }, 350);
@@ -99,7 +96,8 @@ export default function InvitationCard({ guestName, isActive = false, onBack, on
         <SparkleStar className="bottom-16 left-2 h-5 w-5 text-white" style={{ animationDelay: '1.1s' }} />
         <SparkleStar className="right-3 bottom-10 h-5 w-5 text-pink-400" style={{ animationDelay: '1.6s' }} />
 
-        <div className="relative z-10 mb-2 flex items-center justify-between px-1">
+        {/* Header: Logo trường + tên khách mời */}
+        <div className="relative z-10 mb-10 flex items-center justify-between px-1">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-rose-ink shadow-xs">
             <img src={hubLogo} alt="Logo HUB" className="h-4 w-4 object-contain" />
             <span>{EVENT_INFO.schoolName}</span>
@@ -109,57 +107,75 @@ export default function InvitationCard({ guestName, isActive = false, onBack, on
           </span>
         </div>
 
-        <div className="relative z-10 mt-2 flex justify-center">
-          <span className="absolute top-2 left-2 -rotate-12 rounded-xl border-2 border-pink-400 bg-pink-100 px-2 py-0.5 text-[10px] font-extrabold text-pink-600 shadow-xs">
+        {/* Cụm 3 ảnh cân đối: 2 ảnh nhỏ hai bên + 1 ảnh chính ở giữa */}
+        <div className="relative z-10 mt-3 flex items-center justify-center gap-2 sm:gap-3">
+          <span className="absolute -top-2 left-1 -rotate-12 rounded-full border-2 border-pink-400 bg-pink-100 px-2 py-0.5 text-[9px] font-extrabold text-pink-600 shadow-xs sm:text-[10px]">
             LEVEL UP
           </span>
-          <span className="absolute top-3 right-2 rotate-12 rounded-xl border-2 border-pink-400 bg-yellow-200 px-2 py-0.5 text-[10px] font-extrabold text-pink-600 shadow-xs">
+          <span className="absolute -top-2 right-1 rotate-12 rounded-full border-2 border-pink-400 bg-yellow-200 px-2 py-0.5 text-[9px] font-extrabold text-pink-600 shadow-xs sm:text-[10px]">
             JUST GRADUATED!
           </span>
 
-          <div className="h-44 w-44 overflow-hidden rounded-3xl border-4 border-white bg-pink-50 shadow-lg sm:h-48 sm:w-48">
+          {/* Ảnh phụ bên trái */}
+          <div className="h-20 w-20 shrink-0 -rotate-6 overflow-hidden rounded-2xl border-[3px] border-white bg-pink-50 shadow-md sm:h-24 sm:w-24">
+            <img
+              src={graduateLeft}
+              alt={`${EVENT_INFO.graduateName} - ảnh trái`}
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+
+          {/* Ảnh chính ở giữa */}
+          <div className="h-36 w-36 shrink-0 overflow-hidden rounded-3xl border-4 border-white bg-pink-50 shadow-lg sm:h-40 sm:w-40">
             <img
               src={graduatePhoto}
               alt={EVENT_INFO.graduateName}
               className="h-full w-full object-cover object-top"
             />
           </div>
+
+          {/* Ảnh phụ bên phải */}
+          <div className="h-20 w-20 shrink-0 rotate-6 overflow-hidden rounded-2xl border-[3px] border-white bg-pink-50 shadow-md sm:h-24 sm:w-24">
+            <img
+              src={graduateRight}
+              alt={`${EVENT_INFO.graduateName} - ảnh phải`}
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
         </div>
 
-        <div className="relative z-10 -mt-3 text-center">
-          <h2 className="inline-block rounded-2xl bg-[#fcf8e8]/95 px-4 py-1 font-display text-3xl font-black tracking-wide text-pink-500 drop-shadow-[0_3px_0_#fff] sm:text-4xl">
+        {/* Tiêu đề LỄ TỐT NGHIỆP: giữ nguyên vị trí, size gọn hơn nhưng vẫn nổi bật */}
+        <div className="relative z-20 -mt-2 text-center">
+          <h2 className="inline-block rounded-2xl border border-white/80 bg-[#fcf8e8]/95 px-5 py-1 font-display text-2xl font-black tracking-wider text-pink-500 shadow-xs drop-shadow-[0_2px_0_#fff] sm:text-3xl">
             LỄ TỐT NGHIỆP
           </h2>
         </div>
 
-        <div className="relative z-10 mt-1 rounded-t-[2.25rem] rounded-b-2xl bg-pink-100/95 px-5 py-5 text-center text-pink-600 shadow-inner">
-          <p className="text-xs font-medium text-pink-500">Thời gian</p>
-          <p className="mt-0.5 flex items-center justify-center gap-1.5 text-lg font-extrabold sm:text-xl">
-            <ClockCircleOutlined className="text-sm" />
-            <span>{EVENT_INFO.time}</span>
-            <CalendarOutlined className="ml-1 text-sm" />
-            <span>ngày {EVENT_INFO.date}</span>
-          </p>
+        {/* Khối thông tin hồng nhạt bên dưới */}
+        <div className="relative z-10 mt-2 rounded-t-[2.25rem] rounded-b-2xl bg-pink-100/95 px-5 py-4 text-center text-pink-600 shadow-inner">
+          <p className="text-[11px] font-medium text-pink-500">Thời gian</p>
+          <div className="mt-1 flex flex-col items-center gap-0.5 text-sm font-bold sm:text-base">
+            <span className="inline-flex items-center gap-1.5">
+              <ClockCircleOutlined className="text-xs" />
+              <span>{EVENT_INFO.time}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-500 sm:text-sm">
+              <CalendarOutlined className="text-xs" />
+              <span>Ngày {EVENT_INFO.date}</span>
+            </span>
+          </div>
 
           <div className="mx-auto my-3 h-px w-4/5 bg-pink-300/80" />
 
-          <p className="text-xs font-medium text-pink-500">Địa điểm</p>
-          <p className="mt-0.5 flex items-center justify-center gap-1.5 text-base font-extrabold sm:text-lg">
-            <EnvironmentOutlined className="text-sm" />
+          <p className="text-[11px] font-medium text-pink-500">Địa điểm</p>
+          <p className="mt-0.5 flex items-center justify-center gap-1.5 text-xs font-bold sm:text-sm">
+            <EnvironmentOutlined className="text-xs" />
             <span>{EVENT_INFO.location}</span>
           </p>
-
-          <div className="mx-auto my-3 h-px w-4/5 bg-pink-300/80" />
-
-          <p className="text-xs font-medium text-pink-500">Liên hệ</p>
-          <p className="mt-0.5 flex items-center justify-center gap-1.5 text-sm font-extrabold sm:text-base">
-            <PhoneOutlined className="text-xs" />
-            <span>{EVENT_INFO.contact}</span>
-          </p>
-          <p className="text-xs font-bold text-pink-500">{EVENT_INFO.social}</p>
         </div>
       </div>
 
+      {/* Nút điều hướng chuyển trang */}
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={onBack}

@@ -7,7 +7,7 @@ import GuestList from './components/GuestList.jsx';
 import campusBg from './assets/campus-bg.jpg';
 import MapPage from './components/MapPage.jsx';
 import ClosingPage from './components/ClosingPage.jsx';
-import bgMusic from './assets/bg-music.mp3';
+import bgMusic from './assets/graduation-bg-ms_out.m4a';
 
 const API_URL =
   import.meta.env.VITE_API_URL || 'https://graduation-invitation-3vq4.onrender.com/api';
@@ -135,8 +135,6 @@ export default function App() {
 
         <div className="flex min-h-screen w-full shrink-0 items-center justify-center py-10">
   <ClosingPage
-    guests={guests}
-    currentGuestName={guestName}
     isActive={step === 4}
     onPrev={() => setStep(3)}
   />
